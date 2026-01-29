@@ -22,11 +22,8 @@
 
             var page = await browser.NewPageAsync();
 
-            // 1. Navegar
             await page.GotoAsync(Url, new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
 
-            // 2. MANEJO DEL MODAL (Aviso Importante)
-            // Usamos el selector de la clase 'custom-close' que aparece en tu HTML
             var closeButton = page.Locator(".custom-close");
             if (await closeButton.IsVisibleAsync())
             {
@@ -35,18 +32,12 @@
                 await page.WaitForSelectorAsync(".custom-modal-backdrop", new PageWaitForSelectorOptions { State = WaitForSelectorState.Hidden });
             }
 
-            // 3. SELECCIONAR PESTAÑA
-            // El 'Force = true' es nuestro seguro de vida aquí
             await page.ClickAsync("a[href='#tab-01']", new PageClickOptions { Force = true });
 
-            // 4. LLENAR CÉDULA
             await page.FillAsync("#cedula", numeroCedula);
 
-            // 5. CLIC EN BUSCAR
-            // Basado en tu imagen, el botón dice "Buscar"
             await page.ClickAsync("button:has-text('Buscar')", new PageClickOptions { Force = true });
 
-            // 6. EXTRAER DATOS
             try
             {
                 // Esperamos a que la tabla con los datos de "LUIS ABELARDO" aparezca
@@ -56,7 +47,7 @@
             }
             catch (TimeoutException)
             {
-                // Si entra aquí, es que la cédula no existe o el sitio falló
+                
             }
 
             return resultados;
@@ -94,4 +85,5 @@
             return lista;
         }
     }
+
 }
